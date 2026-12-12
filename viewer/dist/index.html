@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zipfizz tower · 3D preview</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="viewer.css">
+<script type="module" src="viewer.js"></script>
+</head><body>
+<main>
+<header><div class="title"><i class="mark" aria-hidden="true"></i><h1>Zipfizz tower</h1></div><p>3D print preview</p></header>
+<div class="workspace">
+<section class="stage" aria-label="Interactive tower preview">
+<div class="toolbar"><div class="modes" role="group" aria-label="Model view"><button type="button" data-view="empty" aria-pressed="true">Assembled</button><button type="button" data-view="loaded" aria-pressed="false">Loaded</button><button type="button" data-view="plate" aria-pressed="false">Logo plate</button></div>
+<button type="button" id="reset">Reset view</button></div>
+<model-viewer src="tower.glb" camera-controls touch-action="pan-y" interaction-prompt="none"
+camera-orbit="32deg 68deg 106%" field-of-view="28deg" shadow-intensity="0.75" shadow-softness="0.85"
+environment-image="neutral" exposure="1" loading="eager"
+alt="Assembled white tower with 24 empty sockets and a blue Zipfizz plate seated in the front of the base"></model-viewer>
+<img id="fallback" hidden alt="Three-quarter view of the tower">
+<p id="hint" role="status">Loading model…</p>
+</section>
+<aside aria-label="Design and print files">
+<h2>Countertop holder</h2><p class="intro">Eight stepped tiers hold three tubes each, with the caps facing up and forward.</p>
+<div class="metrics"><div><strong>24</strong><span>tube capacity</span></div><div><strong>45°</strong><span>socket angle</span></div></div>
+<h3>Dimensions</h3>
+<dl><div><dt>Footprint</dt><dd>110 × 127 mm</dd></div><div><dt>Height</dt><dd>236 mm</dd></div><div><dt>Socket diameter</dt><dd>19 mm</dd></div><div><dt>Socket depth</dt><dd>50 mm</dd></div><div><dt>Tube exposed</dt><dd>40 mm</dd></div></dl>
+<p><a href="balance.html?part=tower">Explore weight and balance</a></p>
+<h3>Print files</h3>
+<a class="primary" href="files/Zipfizz-Tower.stl" download>Download tower <span>STL</span></a>
+<a class="file" href="files/Zipfizz-Logo-Plate.stl" download>Raised Zipfizz logo plate <span>STL</span></a>
+<a class="file" href="files/Zipfizz-Logo-Plate-Blank.stl" download>Blank logo plate <span>STL</span></a>
+<a class="file" href="files/Zipfizz-Fit-Test.stl" download>One-socket fit test <span>STL</span></a>
+<a class="file" href="files/Zipfizz-Tower.blend" download>Editable model <span>BLEND</span></a>
+<p class="note">Print the tower in white. Print the logo plate flat, lettering up. Use blue for the first 1.6 mm, then switch to white for the 0.8 mm raised logo. Glue the blue backing into the front recess.</p>
+<p class="note">The loaded view uses 90 × 16 mm tubes. Print the fit test base-down at 100% and slide a tube in bottom-first to check the clearance on your printer.</p>
+</aside></div>
+</main></body></html>

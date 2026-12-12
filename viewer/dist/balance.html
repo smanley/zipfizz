@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Balance model · Zipfizz tower</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="viewer.css"><link rel="stylesheet" href="balance.css">
+<script type="module" src="balance.js"></script>
+</head><body><main>
+<header><div class="title"><i class="mark" aria-hidden="true"></i><h1>Balance model</h1></div><a href="./">3D viewer</a></header>
+<div class="balance-layout"><section class="readout">
+<h2 id="result" role="status">Loading model…</h2><p id="summary"></p>
+<div class="charts"><figure><figcaption>Side elevation <small>Front at left</small></figcaption><canvas id="side" aria-label="Side profile, tube axes, and combined center of mass"></canvas></figure><figure><figcaption>Base contact <small>Front at bottom</small></figcaption><canvas id="plan" aria-label="Top view of support polygon, tube centers and limiting edge"></canvas></figure></div>
+<p class="legend"><span class="combined">Combined center of mass</span><span class="tube">Tube centers</span><span class="edge">Limiting edge</span></p>
+<dl class="numbers"><div><dt>Loaded mass</dt><dd id="total">–</dd></div><div><dt>Mass of tubes</dt><dd id="payload">–</dd></div><div><dt>Center height</dt><dd id="height">–</dd></div><div><dt>Nearest-edge margin</dt><dd id="margin">–</dd></div><div><dt>Lean to tipping</dt><dd id="angle">–</dd></div><div><dt>Horizontal push to tip¹</dt><dd id="force">–</dd></div></dl>
+<p class="note" id="push-note"></p>
+<p id="criterion"></p>
+</section>
+<aside class="controls"><h2>Load case</h2>
+<label>Print<select id="body"><option value="fixture">One-socket fixture</option><option value="tower">Tower with logo plate</option></select></label>
+<label>Empty print mass (g)<input type="number" id="mass" min="0.1" step="any" required></label>
+<label>One capped, filled tube (g)<input type="number" id="tube-mass" value="15" min="0.1" step="any" required></label>
+<label>Insertion depth <span id="depth-val">50 mm</span><input type="range" id="depth" min="10" max="50" step="1" value="50"></label>
+<label>Occupied sockets<select id="pattern"></select></label>
+<div id="slots" role="group" aria-label="Toggle occupied sockets, top tier first"></div>
+<p class="note">15 g is an example filled-tube mass. Weigh one capped tube and the empty print to model your setup. Changing the print mass scales the estimated plastic distribution.</p>
+</aside></div>
+<section class="method"><h2>Model assumptions</h2>
+<p>Each 90 × 16 mm tube has uniform mass along its axis. Fully seated, its midpoint lies 5 mm inside the 45° socket opening. The model weights each tube midpoint and the empty print’s center by their masses.</p>
+<p>The reference masses come from CuraEngine paths for these STLs, using PLA at 1.24 g/cm³, 0.2 mm layers, three 0.4 mm walls and 15% grid infill. The tower includes the seated logo plate. Actual infill, walls and bed contact can shift the results.</p>
+<p>The contact area is the convex hull of the flat underside. A positive margin puts the gravity line inside every edge. The smallest tipping angle is atan(margin ÷ center height). These estimates assume a rigid body, a flat surface, tubes held at the selected depth and sufficient friction to pivot about an edge. Pulling, sliding and rocking on an uneven surface require different forces.</p>
+</section></main></body></html>
