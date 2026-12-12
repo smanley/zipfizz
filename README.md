@@ -30,3 +30,7 @@ The interactive model lets you enter measured masses, change insertion depth, an
 Open the [editable Blender model](viewer/dist/files/Zipfizz-Tower.blend) to modify the tower. To regenerate the print models from the [build script](build_tower.py), run `blender -b --factory-startup --python build_tower.py` from the project directory.
 
 To see the interactive preview, run `python3 -m http.server --bind 127.0.0.1 --directory viewer/dist 8000` and open `http://127.0.0.1:8000`.
+
+## License
+
+The original project materials are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE). Please credit [smanley](https://github.com/smanley/zipfizz) when sharing or adapting the design. Third-party components in the [vendor directory](viewer/dist/vendor) have their own license notices.
